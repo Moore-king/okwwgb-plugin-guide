@@ -25,32 +25,38 @@
 1. 打开 [github.com/Moore-king/OKWW-GB](https://github.com/Moore-king/OKWW-GB)；
 2. 点要改的文件（如 `README.md`）→ 文件右上角**铅笔图标**（Edit）：
 
-   ![文件右上角的铅笔编辑图标](https://docs.github.com/assets/cb-47646/images/help/repository/edit-file-edit-button.png)
+   ![文件右上角的铅笔编辑图标（实拍）](images/pencil-icon.png)
 
-3. **没有写权限的账号**（群友的正常情况）：GitHub 自动帮你 fork，页面提示
-   **Fork this repository**，点它——复制一份到你账号下，fork 的存在就是共建的一部分；
-4. 在网页编辑器里改内容 → 顶部可点 **Preview** 预览。编辑器长这样：
+3. **没有写权限的账号**（群友的正常情况）：点铅笔后 GitHub 提示
+   **"You need to fork this repository to propose changes."**——点绿色
+   **Fork this repository** 按钮，复制一份到你账号下（fork 的存在就是共建的一部分）：
 
-   ![GitHub 网页编辑器](images/web-editor.png)
+   ![Fork this repository 提示（实拍）](images/fork-prompt.png)
 
-5. 点 **Propose changes**；
-6. 写 PR 标题与说明（改了什么、为什么）→ 点 **Create pull request**；
+4. fork 后自动进入网页编辑器，**改内容 → 顶部可点 Preview 预览**。注意提交按钮
+   在**右上角**（不在底部）：
+
+   ![编辑器与右上角 Commit changes（实拍）](images/editor-commit-changes.png)
+
+5. 点右上角绿色 **Commit changes...** → 弹出的提交框里写一句说明（改了什么）→
+   点框里的 **Propose changes**；
+   > 📷 截图位：提交弹窗与 Propose changes 按钮
+6. 跳到 PR 创建页：写标题与说明（改了什么、为什么）→ **Create pull request**；
+   > 📷 截图位：PR 创建页与 Create pull request 按钮
 7. 维护者会在 PR 页面回复/审核；
 8. **PR 被合并后，你的头像自动出现在 Contributors 页面**，README 致谢也会加上你。
 
 > ⚠️ **维护者与群友看到的界面不一样**：
-> - **群友（无写权限）**：点铅笔 → Fork 提示 → 改 → **Propose changes** →
->   Create pull request（官方自动 fork 流程）；
-> - **维护者本人（有写权限，如 Moore-king 编辑自己的仓库）**：没有 Fork 提示，
->   编辑器底部直接是 **Commit changes**——直接提交即可，不需要 PR。
+> - **群友（无写权限）**：点铅笔 → Fork 提示 → 改 → 右上角 Commit changes... →
+>   弹窗 Propose changes → Create pull request（官方自动 fork 流程）；
+> - **维护者本人（有写权限，编辑自己的仓库）**：没有 Fork 提示，直接
+>   **Commit changes** 提交即可，不需要 PR。
 >
 > 📷 截图位（需要**无写权限的账号**才能截到，建议第一位共建的群友实测时补充，
-> 或维护者用小号截）：Fork this repository 提示 / Propose changes 按钮 /
-> Create pull request 页面。
+> 或维护者用小号截）：提交弹窗 Propose changes / PR 创建页。
 
-> 官方流程就是"自动 fork + Propose changes + Create pull request"，比旧版教程的
-> "先 Commit 再回 fork 首页开 PR"少一步——本仓库按官方现行流程写
-> （依据：docs.github.com《Editing files》《Creating a pull request from a fork》）。
+> 流程依据 docs.github.com《Editing files》《Creating a pull request from a fork》，
+> 并经维护者以无写权限账号在 ok-oldking/ok-wuthering-waves 实测校准（2026-12-14）。
 
 ## 3. 路线 B：添加新文件/新插件（网页端也可以）
 
