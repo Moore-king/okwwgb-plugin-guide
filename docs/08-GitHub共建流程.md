@@ -12,7 +12,6 @@
 
 ## 1. 注册与准备
 
-> 📷 截图位：GitHub 注册页
 
 1. [github.com/signup](https://github.com/signup) 注册（用户名建议用你群里的昵称，
    方便对上号）；
@@ -107,8 +106,13 @@ git push origin add-my-plugin
 
    ![Issues 列表与 New issue（实拍）](images/issues-list.png)
 
-2. 填 **Title** 与描述：什么版本、做了什么操作、期望什么、实际什么、贴日志
-   （日志在 `working\logs\ok-script.log`，用代码块贴）→ 点绿色 **Create**：
+2. 有模板的仓库会先弹出模板选择（上游 ok-oldking 的实拍，OKWW-GB 也已提供
+   同款 BUG 反馈 / 新功能建议 / 使用咨询模板）：
+
+   ![带模板的 New issue（上游实拍）](images/issue-templates-upstream.png)
+
+   选一个 → 填 **Title** 与描述：什么版本、做了什么操作、期望什么、实际什么、
+   贴日志（日志在 `working\logs\ok-script.log`，用代码块贴）→ 点绿色 **Create**：
 
    ![New issue 创建页（实拍）](images/issue-new.png)
 
