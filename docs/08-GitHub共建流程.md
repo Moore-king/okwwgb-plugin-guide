@@ -1,0 +1,102 @@
+# 08 · GitHub 共建流程（超详细网页端版）
+
+> 目标：让完全没用过 GitHub 的人，也能把代码/文档贡献到 OKWW-GB，并让
+> [Contributors](https://github.com/Moore-king/OKWW-GB) 页面留下你的头像。
+> 全程不需要命令行。
+
+## 0. 为什么 GitHub 是唯一通道
+
+合并进 OKWW-GB = 你的提交进入主仓库的历史。**只有走 GitHub 的 Pull Request，
+你的提交作者信息才会出现在 Contributors 页面**。把文件发群里让维护者手工放进去，
+历史里就没有你（这不是我们想要的）。
+
+## 1. 注册与准备
+
+> 📷 截图位：GitHub 注册页
+
+1. [github.com/signup](https://github.com/signup) 注册（用户名建议用你群里的昵称，
+   方便对上号）；
+2. 没有任何其他设置需要改，网页端操作全程可用。
+
+## 2. 路线 A：改现有文件/加文档（最简单，纯网页）
+
+以"给 OKWW-GB 的 README 提个改进"为例：
+
+1. 打开 [github.com/Moore-king/OKWW-GB](https://github.com/Moore-king/OKWW-GB)；
+2. 点要改的文件（如 `README.md`）→ 文件右上角**铅笔图标**（Edit）；
+   > 📷 截图位：文件编辑铅笔图标
+3. GitHub 自动帮你 fork（页面提示 **Fork this repository**，点它——复制一份到你
+   账号下，fork 的存在就是共建的一部分）；
+   > 📷 截图位：Fork this repository 提示
+4. 在网页编辑器里改内容 → 顶部可点 **Preview** 预览；
+5. 点 **Propose changes**；
+   > 📷 截图位：Propose changes 按钮
+6. 写 PR 标题与说明（改了什么、为什么）→ 点 **Create pull request**；
+   > 📷 截图位：Create pull request
+7. 维护者会在 PR 页面回复/审核；
+8. **PR 被合并后，你的头像自动出现在 Contributors 页面**，README 致谢也会加上你。
+
+> 官方流程就是"自动 fork + Propose changes + Create pull request"，比旧版教程的
+> "先 Commit 再回 fork 首页开 PR"少一步——本仓库按官方现行流程写。
+
+## 3. 路线 B：添加新文件/新插件（网页端也可以）
+
+1. 在自己 fork 的仓库里（`github.com/<你的用户名>/OKWW-GB`），进入目标目录
+   （如 `ok-ww/data/apps/ok-ww/working/ok_import/`）；
+2. **Add file → Upload files**，把你的插件文件夹内容拖进去；
+   > 注意路径结构要和发行包一致：`ok_import/<插件名>/manifest.json` 等；
+3. Commit → 推送后 fork 首页出现黄色横幅，点 **Compare & pull request**（或者
+   **Contribute → Open pull request**，两种入口等价）→ 确认 base 是
+   `Moore-king/OKWW-GB` 的 `master` → 写描述 → **Create pull request**；
+4. 描述里写：插件是什么、怎么用、测试过什么。
+
+## 4. 路线 C：命令行（进阶，适合持续开发插件）
+
+```bash
+# 1. 克隆你 fork 的仓库
+git clone https://github.com/<你的用户名>/OKWW-GB.git
+cd OKWW-GB
+
+# 2. 建分支（每个功能/插件一个分支，好管理）
+git checkout -b add-my-plugin
+
+# 3. 把插件放进来（或直接在这里开发）
+#    ok-ww/data/apps/ok-ww/working/ok_import/ok_my_plugin/...
+
+# 4. 提交——【重要】git 会记录你的作者信息，这就是 Contributors 的来源
+git add .
+git commit -m "feat: 新增 ok_my_plugin 插件"
+
+# 5. 推到你自己的 fork，然后网页上创建 PR
+git push origin add-my-plugin
+```
+
+> 第一次 push 会弹出 GitHub 登录（浏览器授权），照提示走即可。
+> 如果想更省事，装 [GitHub Desktop](https://desktop.github.com/) 图形客户端。
+
+## 5. 报 bug / 提建议（不用写代码也能贡献）
+
+1. [Issues 页面](https://github.com/Moore-king/OKWW-GB/issues) → **New issue**；
+2. 按模板写：**什么版本、做了什么操作、期望什么、实际什么、贴日志**
+   （日志在 `ok-ww\data\apps\ok-ww\working\logs\ok-script.log`，用代码块贴）；
+3. 确认 bug 的群友 = 文档贡献者，同样会进致谢名单。
+
+> 📷 截图位：Issue 模板
+
+## 6. PR 之后发生什么
+
+| 维护者动作 | 你的状态 |
+|---|---|
+| 提出 review 意见 | PR 页面会收到评论，按意见改（路线 A/B 直接在网页改，路线 C 改完再 push，PR 自动更新） |
+| 测试你的插件 | 审核期，耐心等 |
+| **Merge**（合并） | 🎉 你的提交进入主仓库历史，Contributors 页面出现你的头像 |
+| 下一个发行包 | 你的插件/文档随软件内更新到达所有用户 |
+
+## 7. 让署名完整的小细节
+
+1. **git 用户名/邮箱**：命令行用户在 `git config` 里填你 GitHub 的用户名和邮箱
+   （GitHub noreply 邮箱最稳妥：`<数字>+<用户名>@users.noreply.github.com`，
+   在 GitHub Settings → Emails 里能看到）；
+2. **网页端提交**自动带你的账号，无需配置；
+3. 合并方式：维护者用 **merge commit / rebase**（不是 squash）保留你的作者信息——
+   这是维护者的责任，见 09 章。

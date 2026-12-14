@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+本仓库的手册与文档（docs/、README.md、NOTICE.md、CONTRIBUTING.md）采用
+CC BY 4.0 协议：署名（okwwgb-plugin-guide 项目）后可自由使用、共享与改编。
+
+模板代码（template/ok_team_hello/）采用 GNU AGPL-3.0：
+https://www.gnu.org/licenses/agpl-3.0.txt
+
+完整协议文本：
+- CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode.txt
+- AGPL-3.0:  https://www.gnu.org/licenses/agpl-3.0.txt

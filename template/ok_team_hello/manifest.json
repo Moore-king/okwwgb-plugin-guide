@@ -1,0 +1,9 @@
+{
+    "file_name": "ok_team_hello",
+    "script_name": "Hello 插件模板",
+    "version": "1.0.0",
+    "tasks": [],
+    "custom_tabs": [
+        ["hello_tab", "HelloTab"]
+    ]
+}
