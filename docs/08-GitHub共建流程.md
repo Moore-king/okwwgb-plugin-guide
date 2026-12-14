@@ -51,9 +51,6 @@
 > - **维护者本人（有写权限，编辑自己的仓库）**：没有 Fork 提示，直接
 >   **Commit changes** 提交即可，不需要 PR。
 >
-> 📷 截图位（需要**无写权限的账号**才能截到，建议第一位共建的群友实测时补充，
-> 或维护者用小号截）：提交弹窗 Propose changes / PR 创建页。
-
 > 流程依据 docs.github.com《Editing files》《Creating a pull request from a fork》，
 > 并经维护者以无写权限账号在 ok-oldking/ok-wuthering-waves 实测校准（2026-12-14）。
 
