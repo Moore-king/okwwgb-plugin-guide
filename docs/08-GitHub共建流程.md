@@ -23,21 +23,34 @@
 以"给 OKWW-GB 的 README 提个改进"为例：
 
 1. 打开 [github.com/Moore-king/OKWW-GB](https://github.com/Moore-king/OKWW-GB)；
-2. 点要改的文件（如 `README.md`）→ 文件右上角**铅笔图标**（Edit）；
-   > 📷 截图位：文件编辑铅笔图标
-3. GitHub 自动帮你 fork（页面提示 **Fork this repository**，点它——复制一份到你
-   账号下，fork 的存在就是共建的一部分）；
-   > 📷 截图位：Fork this repository 提示
-4. 在网页编辑器里改内容 → 顶部可点 **Preview** 预览；
+2. 点要改的文件（如 `README.md`）→ 文件右上角**铅笔图标**（Edit）：
+
+   ![文件右上角的铅笔编辑图标](https://docs.github.com/assets/cb-47646/images/help/repository/edit-file-edit-button.png)
+
+3. **没有写权限的账号**（群友的正常情况）：GitHub 自动帮你 fork，页面提示
+   **Fork this repository**，点它——复制一份到你账号下，fork 的存在就是共建的一部分；
+4. 在网页编辑器里改内容 → 顶部可点 **Preview** 预览。编辑器长这样：
+
+   ![GitHub 网页编辑器](images/web-editor.png)
+
 5. 点 **Propose changes**；
-   > 📷 截图位：Propose changes 按钮
 6. 写 PR 标题与说明（改了什么、为什么）→ 点 **Create pull request**；
-   > 📷 截图位：Create pull request
 7. 维护者会在 PR 页面回复/审核；
 8. **PR 被合并后，你的头像自动出现在 Contributors 页面**，README 致谢也会加上你。
 
+> ⚠️ **维护者与群友看到的界面不一样**：
+> - **群友（无写权限）**：点铅笔 → Fork 提示 → 改 → **Propose changes** →
+>   Create pull request（官方自动 fork 流程）；
+> - **维护者本人（有写权限，如 Moore-king 编辑自己的仓库）**：没有 Fork 提示，
+>   编辑器底部直接是 **Commit changes**——直接提交即可，不需要 PR。
+>
+> 📷 截图位（需要**无写权限的账号**才能截到，建议第一位共建的群友实测时补充，
+> 或维护者用小号截）：Fork this repository 提示 / Propose changes 按钮 /
+> Create pull request 页面。
+
 > 官方流程就是"自动 fork + Propose changes + Create pull request"，比旧版教程的
-> "先 Commit 再回 fork 首页开 PR"少一步——本仓库按官方现行流程写。
+> "先 Commit 再回 fork 首页开 PR"少一步——本仓库按官方现行流程写
+> （依据：docs.github.com《Editing files》《Creating a pull request from a fork》）。
 
 ## 3. 路线 B：添加新文件/新插件（网页端也可以）
 
@@ -48,6 +61,8 @@
 3. Commit → 推送后 fork 首页出现黄色横幅，点 **Compare & pull request**（或者
    **Contribute → Open pull request**，两种入口等价）→ 确认 base 是
    `Moore-king/OKWW-GB` 的 `master` → 写描述 → **Create pull request**；
+   > 📷 截图位：黄色横幅 Compare & pull request（维护者往自己 fork 推一个
+   > 测试分支即可截到）
 4. 描述里写：插件是什么、怎么用、测试过什么。
 
 ## 4. 路线 C：命令行（进阶，适合持续开发插件）
