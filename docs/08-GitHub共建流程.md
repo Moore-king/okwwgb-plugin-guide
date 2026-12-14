@@ -40,9 +40,9 @@
 
 5. 点右上角绿色 **Commit changes...** → 弹出的提交框里写一句说明（改了什么）→
    点框里的 **Propose changes**；
-   > 📷 截图位：提交弹窗与 Propose changes 按钮
+   ![提交弹窗与 Propose changes（实拍）](images/commit-dialog.png)
 6. 跳到 PR 创建页：写标题与说明（改了什么、为什么）→ **Create pull request**；
-   > 📷 截图位：PR 创建页与 Create pull request 按钮
+   ![Comparing changes 与 Create pull request（实拍）](images/pr-create.png)
 7. 维护者会在 PR 页面回复/审核；
 8. **PR 被合并后，你的头像自动出现在 Contributors 页面**，README 致谢也会加上你。
 
@@ -67,8 +67,8 @@
 3. Commit → 推送后 fork 首页出现黄色横幅，点 **Compare & pull request**（或者
    **Contribute → Open pull request**，两种入口等价）→ 确认 base 是
    `Moore-king/OKWW-GB` 的 `master` → 写描述 → **Create pull request**；
-   > 📷 截图位：黄色横幅 Compare & pull request（维护者往自己 fork 推一个
-   > 测试分支即可截到）
+   > 注：fork 刚建立、还没有领先提交时，首页不会出现黄色横幅——此时直接用
+   > 编辑器流程（路线 A 同款）或 Contribute 菜单即可，横幅只在有领先提交后出现。
 4. 描述里写：插件是什么、怎么用、测试过什么。
 
 ## 4. 路线 C：命令行（进阶，适合持续开发插件）
@@ -102,7 +102,17 @@ git push origin add-my-plugin
    （日志在 `ok-ww\data\apps\ok-ww\working\logs\ok-script.log`，用代码块贴）；
 3. 确认 bug 的群友 = 文档贡献者，同样会进致谢名单。
 
-> 📷 截图位：Issue 模板
+1. [Issues 页面](https://github.com/Moore-king/OKWW-GB/issues) → 右上角绿色
+   **New issue**：
+
+   ![Issues 列表与 New issue（实拍）](images/issues-list.png)
+
+2. 填 **Title** 与描述：什么版本、做了什么操作、期望什么、实际什么、贴日志
+   （日志在 `working\logs\ok-script.log`，用代码块贴）→ 点绿色 **Create**：
+
+   ![New issue 创建页（实拍）](images/issue-new.png)
+
+3. 确认 bug 的群友 = 文档贡献者，同样会进致谢名单。
 
 ## 6. PR 之后发生什么
 
