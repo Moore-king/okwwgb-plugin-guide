@@ -19,10 +19,19 @@
 
 ## 2. 路线 A：改现有文件/加文档（最简单，纯网页）
 
-以"给 OKWW-GB 的 README 提个改进"为例：
+以"给 OKWW-GB 的 README 提个改进"为例。
 
-1. 打开 [github.com/Moore-king/OKWW-GB](https://github.com/Moore-king/OKWW-GB)；
-2. 点要改的文件（如 `README.md`）→ 文件右上角**铅笔图标**（Edit）：
+> ℹ️ **关于本节截图**：全部实拍自**原版仓库 ok-oldking/ok-wuthering-waves**——
+> 因为 Fork 流程只在"你没有写权限的仓库"出现，维护者自己的仓库看不到，所以用
+> 原版仓库演示最真实。**你实际操作时，把地址里的仓库换成 `Moore-king/OKWW-GB`
+> 即可**——页面元素、按钮位置完全一致，只有仓库名和 README 内容不同。
+> （这也解释了截图里的 README 为什么和 OKWW-GB 的不一样：那是上游的。）
+
+1. 打开要贡献的仓库的 README 文件页（截图以
+   [ok-oldking/ok-wuthering-waves](https://github.com/ok-oldking/ok-wuthering-waves)
+   为例；给 OKWW-GB 提贡献就打开
+   [github.com/Moore-king/OKWW-GB](https://github.com/Moore-king/OKWW-GB)）；
+2. 点文件右上角**铅笔图标**（Edit）：
 
    ![文件右上角的铅笔编辑图标（实拍）](images/pencil-icon.png)
 
