@@ -1,6 +1,6 @@
 # 06 · 宿主 API 速查
 
-> 全部来自宿主框架源码（OKWW-GB v3.8.30 系），按"你想干什么"组织。
+> 全部来自宿主框架源码（OKWW-GB v4.0.1.13 系，2026-12-26 复核），按"你想干什么"组织。
 > 用之前 `import` 不确定就 try/except + 降级（见 03 章宿主版本差异）。
 
 ## 界面：建页签与控件
@@ -85,6 +85,44 @@ def save(data):
 
 > 存在插件目录内 = 随插件走、软件内更新不碰；别写到宿主的 configs 根下
 > （那是主程序的领地）。
+
+## 插件扩展点：接管宿主任务（战斗提供者，v4.0.1.13+）
+
+```python
+from ok.core.plugins import register_combat_provider
+
+# 插件模块加载时调用一次；namespace 必须等于插件 folder / file_name（manifest 的 file_name）
+register_combat_provider({
+    "namespace": "ok_my_plugin",
+    "replaces": {
+        # 宿主原生任务类名 -> (插件内模块, 类名)
+        "AutoCombatTask": ("my_combat_tasks", "AutoCombatTask"),
+        "FarmEchoTask": ("my_combat_tasks", "FarmEchoTask"),
+    },
+})
+```
+
+- 宿主把原生任务**原地换成**插件提供的类（任务名、顺序、`-t` 入口照旧，不会出现两套同名任务）；
+  插件停用 / 卸载 / 加载失败时自动还原原生任务——插件不需要自己反注册；
+- 宿主只认这个通用契约，**宿主代码不 import 任何插件**；旧宿主没有该函数时用
+  `try: ... except ImportError:` 跳过（插件自己的页签仍可手动跑任务）；
+- 同 namespace 重复注册按最后一次覆盖；实现见宿主 `ok/core/plugins.py`
+  （`register_combat_provider` / `unregister_combat_provider` / `get_combat_providers`）。
+
+## 插件任务页与配置项约定（v4.0.1.13+）
+
+- **插件任务页不重复列同名分组页签**：`ImportedTaskTab` 里任务的 `group_name` 若就是插件显示名
+  （`script_name`），筛选栏只留「全部 / 手动 / 触发任务」，不再多一个同名分组页签；分区高度按
+  任务条数收紧，不再把 1~2 条任务拉伸填满整列。
+- **隐藏某个配置项**：在任务类的 `config_type` 里给键标 `{"hidden": True}`，设置页就不渲染它，
+  但键仍保留在 `default_config` 与配置里（适合只给旧配置迁移/兼容用的字段）：
+
+  ```python
+  self.config_type["Legacy Option"] = {"hidden": True}   # 只隐藏，不删键
+  ```
+
+- **插件启停开关**：宿主把开关状态存在 `configs/plugin_switches.json`（`ok.core.plugins` 的
+  `plugin_enabled` / `set_plugin_enabled`）；停用的插件重启后不会加载其任务/页签，重新启用即可恢复。
 
 ## 宿主主窗口与「关于」页
 
